@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Music Reader</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><img src="icon.png" alt="" width="36" height="36"><h1>Music Reader</h1><button id="about">About</button></header>
+<main>
+  <section id="start">
+    <h2>Turn printed music into a score and tonic sol-fa</h2>
+    <p>Choose a PDF, or photos of the pages. The reader finds the notes here on this device, without the internet. It makes the score and the tonic sol-fa, with the words that are printed under the notes. Then send everything to your hymn app, or save it.</p>
+    <button class="main" id="choose">Choose a PDF or photos</button>
+    <p class="hint">The page must be in staff notation. The reader can’t read a page of tonic sol-fa. A photo works best flat, in good light, with the whole page in view.</p>
+  </section>
+  <section id="busy" hidden>
+    <h2>Reading the music</h2>
+    <p id="say" role="status">Opening the music reader…</p>
+    <div class="bar"><i id="fill"></i></div>
+    <p class="hint" id="left">Keep the app open.</p>
+    <button id="stop">Stop</button>
+  </section>
+  <section id="ask" hidden>
+    <h2 id="askTitle"></h2>
+    <label for="pages">Which pages hold your song?</label>
+    <input id="pages" value="1-2" autocomplete="off" inputmode="text">
+    <p class="hint">For example 3, or 3-5, or 3, 7-8.</p>
+    <div class="row"><button class="main" id="askOk">Read these pages</button><button id="askNo">Cancel</button></div>
+  </section>
+  <section id="fault" hidden>
+    <h2>The music could not be read</h2>
+    <p id="why"></p>
+    <div class="row"><button class="main" id="again">Choose another file</button><button id="report" hidden>Send a report</button></div>
+  </section>
+  <section id="done" hidden>
+    <h2 id="doneTitle"></h2>
+    <p id="doneSay"></p>
+    <div id="songs"></div>
+    <button id="more">Read more music</button>
+  </section>
+</main>
+<input type="file" id="file" multiple hidden accept=".pdf,image/*">
+<dialog id="aboutBox"></dialog>
+<dialog id="look" aria-labelledby="lookTitle">
+  <div class="lookbar"><h2 id="lookTitle"></h2><button id="lookShut">Close</button>
+    <div id="views" role="group" aria-label="What to show"><button data-v="pages">Pages</button><button data-v="score">Score</button><button data-v="solfa">Sol-fa</button><button data-v="words">Words</button></div><button id="lookPdf">Save PDF</button></div>
+  <div id="paper" tabindex="0"></div>
+</dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="omr-vocab.js"></script>
+<script src="omr.js"></script>
+<script src="words.js"></script>
+<script src="ocr.js"></script>
+<script src="omr-run.js"></script>
+<script src="songfile.js"></script>
+<script src="score.js"></script>
+<script src="solfa.js"></script>
+<script src="solfasheet.js"></script>
+<script src="app.js"></script>
+<script src="look.js"></script>
+</body>
+</html>
